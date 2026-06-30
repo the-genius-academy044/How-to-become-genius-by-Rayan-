@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <title>Calendar</title>
+        <style>
+            body{font-family:sans-serif;background:#fafafa;padding:20px}
+            .cal{max-width:420px;margin:auto;background:#fff;padding:15px;border-radius:10px;box-shadow:0 2px 8px rgba(0,0,0,.1)}
+            .head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}.grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
+            .day{padding:10px;border-radius:6px;cursor:pointer}
+            .day:hover{background:#eee}.today{background:#3b82f6;color:#fff}
+            .has{background:#fde68a}.head button{padding:4px 10px}
+            </style>
+            </head>
+            <body>
+                <div class="cal"><div class="head">
+                    <button onclick="chg(-1)"><</button>
+                    <h3 id="m"></h3>
+                    <button onclick="chg(1)">></button></div>
+                    <div class="grid" id="g"></div></div>
+                    <script>let d=new Date(),ev=JSON.parse(localStorage.getItem('ev'))||{};function key(y,m,d){return `${y}-${m+1}-${d}`}function render(){let y=d.getFullYear(),mo=d.getMonth();m.textContent=d.toLocaleString('default',{month:'long',year:'numeric'});let first=new Date(y,mo,1).getDay(),days=new Date(y,mo+1,0).getDate();let h=['S','M','T','W','T','F','S'].map(x=>`<div><b>${x}</b></div>`).join('');let b=Array(first).fill('<div></div>').join('');let now=new Date();for(let i=1;i<=days;i++){let k=key(y,mo,i),cls='day';if(i===now.getDate()&&mo===now.getMonth()&&y===now.getFullYear())cls+=' today';if(ev[k])cls+=' has';b+=`<div class="${cls}" onclick="addEv(${y},${mo},${i})">${i}</div>`}g.innerHTML=h+b}function addEv(y,m,day){let k=key(y,m,day);let t=prompt("Event for "+k,ev[k]||"");if(t){ev[k]=t}else{delete ev[k]}localStorage.setItem('ev',JSON.stringify(ev));render()}function chg(x){d.setMonth(d.getMonth()+x);render()}render()
+                    </script>
+                    </body>
+                    </html>

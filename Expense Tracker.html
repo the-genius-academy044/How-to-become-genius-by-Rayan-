@@ -1,0 +1,51 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Expense Tracker</title>
+<style>
+  body{font-family:sans-serif;background:#eef2f7;display:flex;justify-content:center;padding:30px}
+ .box{background:white;padding:20px;border-radius:12px;width:340px;box-shadow:0 4px 12px rgba(0,0,0,.1)}
+  h2{text-align:center;margin:0 0 10px}
+ .balance{text-align:center;font-size:1.5rem;margin:10px 0}
+ .form{display:flex;flex-direction:column;gap:8px;margin:15px 0}
+  input,select{padding:8px;border:1px solid #ccc;border-radius:6px}
+  button{padding:9px;background:#27ae60;color:white;border:none;border-radius:6px;cursor:pointer}
+ .list{max-height:200px;overflow:auto}
+ .item{display:flex;justify-content:space-between;padding:8px;border-left:4px solid;margin:5px 0;background:#f9f9f9}
+ .inc{border-color:#2ecc71}.exp{border-color:#e74c3c}
+</style>
+</head>
+<body>
+<div class="box">
+  <h2>Expense Tracker</h2>
+  <div class="balance">Balance: <span id="balance">UGX 0</span></div>
+  <div class="form">
+    <input id="desc" placeholder="Description">
+    <input id="amount" type="number" placeholder="Amount">
+    <select id="type"><option value="inc">Income</option><option value="exp">Expense</option></select>
+    <button onclick="add()">Add</button>
+  </div>
+  <div class="list" id="list"></div>
+</div>
+<script>
+  let data = JSON.parse(localStorage.getItem('exp'))||[];
+  function render(){
+    list.innerHTML=data.map((d,i)=>`
+      <div class="item ${d.type}">
+        <span>${d.desc}</span><span>${d.type==='inc'?'+':'-'}${d.amount} <button onclick="del(${i})">x</button></span>
+      </div>`).join('');
+    const bal=data.reduce((a,c)=>a+(c.type==='inc'?c.amount:-c.amount),0);
+    balance.textContent='UGX '+bal;
+    localStorage.setItem('exp',JSON.stringify(data));
+  }
+  function add(){
+    const d=desc.value,a=+amount.value,t=type.value;
+    if(d&&a){data.push({desc:d,amount:a,type:t});desc.value=amount.value='';render();}
+  }
+  function del(i){data.splice(i,1);render();}
+  render();
+</script>
+</body>
+</html>

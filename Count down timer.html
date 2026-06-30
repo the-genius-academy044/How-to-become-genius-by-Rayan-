@@ -1,0 +1,23 @@
+
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <title>Countdown</title>
+        <style>
+            body{background:#1e1e2f;color:#fff;font-family:sans-serif;display:flex;justify-content:center;align-items:center;height:100vh}.box{text-align:center}input{padding:8px;width:60px;margin:5px;border-radius:5px;border:none}#time{font-size:3rem;margin:20px}button{padding:10px 15px;margin:5px;border:none;border-radius:5px;background:#4caf50;color:#fff;cursor:pointer}
+            </style>
+            </head>
+            <body>
+                <div class="box">
+                    <h2>Countdown Timer</h2>
+                <div><input id="min" type="number" placeholder="Min"><input id="sec" type="number" placeholder="Sec"></div>
+                <div id="time">00:00</div>
+                <button onclick="start()">Start</button>
+                <button onclick="stop()">Stop</button>
+                <button onclick="reset()">Reset</button>
+                </div>
+                <script>let t,left=0;function upd(){let m=Math.floor(left/60),s=left%60;time.textContent=String(m).padStart(2,'0')+':'+String(s).padStart(2,'0')}function start(){if(!t){left=(+min.value||0)*60+(+sec.value||0);if(left>0){t=setInterval(()=>{if(left>0){left--;upd()}else{stop();alert('Time up!')}},1000)}}}function stop(){clearInterval(t);t=null}function reset(){stop();left=0;upd();min.value=sec.value=''}
+                </script>
+                </body>
+                </html>
